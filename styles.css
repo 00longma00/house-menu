@@ -160,13 +160,13 @@
   color: #fecaca;
 }
 
-[data-theme="christmas"] .card-grid-two > .menu-card--pour:nth-child(even) .editorial-tag {
+[data-theme="christmas"] #cellar-list > .menu-card--pour:nth-child(even) .editorial-tag {
   background: rgba(22, 163, 74, 0.22);
   border-color: rgba(74, 222, 128, 0.45);
   color: #bbf7d0;
 }
 
-[data-theme="christmas"] .card-grid-two > .menu-card--pour:last-child .editorial-tag {
+[data-theme="christmas"] #cellar-list > .menu-card--pour:last-child .editorial-tag {
   background: rgba(245, 196, 81, 0.2);
   border-color: rgba(250, 204, 21, 0.48);
   color: #fef08a;

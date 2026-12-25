@@ -139,20 +139,30 @@ function renderClassicsAndWine() {
   document.getElementById('cellar-meta').textContent = `${CLASSICS_AND_WINE.length} By the Glass`;
   const container = document.getElementById('cellar-list');
 
-  container.innerHTML = CLASSICS_AND_WINE.map((item) => `
-    <article class="menu-card menu-card--editorial menu-card--pour" id="item-${escapeHtml(item.id)}">
-      <div class="card-body">
-        <div class="card-head">
-          <div class="card-title-row">
-            <h3 class="card-title">${escapeHtml(item.name)}</h3>
-            ${item.badgeText ? `<span class="editorial-tag">${escapeHtml(item.badgeText)}</span>` : ''}
+  container.innerHTML = CLASSICS_AND_WINE.map((item) => {
+    const hasImage = Boolean(item.image);
+    const mediaHtml = hasImage
+      ? `<div class="card-media">
+           <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.imageAlt || item.name)}" decoding="async" />
+         </div>`
+      : '';
+
+    return `
+      <article class="menu-card ${hasImage ? 'menu-card--pour' : 'menu-card--editorial menu-card--pour'}" id="item-${escapeHtml(item.id)}">
+        ${mediaHtml}
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-title-row">
+              <h3 class="card-title">${escapeHtml(item.name)}</h3>
+              ${item.badgeText ? `<span class="editorial-tag">${escapeHtml(item.badgeText)}</span>` : ''}
+            </div>
+            <span class="card-subtitle">${escapeHtml(item.category)}</span>
           </div>
-          <span class="card-subtitle">${escapeHtml(item.category)}</span>
+          <p class="card-taste">${escapeHtml(item.taste)}</p>
         </div>
-        <p class="card-taste">${escapeHtml(item.taste)}</p>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 }
 
 function renderFood() {

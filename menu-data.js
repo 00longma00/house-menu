@@ -147,7 +147,9 @@ export const CLASSICS_AND_WINE = [
     name: 'Old Fashioned',
     category: 'Classic Cocktail · Whiskey & Bitters',
     taste:
-      'Rich, smooth, and spirit-forward—warm whiskey stirred with aromatic bitters, a touch of sweetness, and expressed orange peel over ice.',
+      'Rich, smooth, and spirit-forward—warm whiskey stirred with aromatic bitters, a touch of sweetness, and expressed citrus peel over ice.',
+    image: 'https://images.pexels.com/photos/4762719/pexels-photo-4762719.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Whiskey Old Fashioned cocktail garnished with citrus and rosemary against a warm bokeh bar background',
     badgeText: 'Classic'
   },
   {
@@ -156,6 +158,8 @@ export const CLASSICS_AND_WINE = [
     category: 'Neat · On the Rocks · Lime',
     taste:
       'Clean, crisp silver tequila (Patrón Silver) with bright agave character—served neat, chilled, or over ice with a fresh lime wedge.',
+    image: 'https://images.pexels.com/photos/7601301/pexels-photo-7601301.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Chilled glass of silver tequila served alongside a fresh green lime slice and salt',
     badgeText: 'Spirit'
   },
   {
@@ -164,6 +168,8 @@ export const CLASSICS_AND_WINE = [
     category: 'By the Glass · House Red',
     taste:
       'Smooth, velvety house red poured at cellar temperature with rich dark fruit notes and a balanced finish.',
+    image: 'https://images.pexels.com/photos/12374906/pexels-photo-12374906.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Crystal wine glass filled with rich red wine on a warm wooden table',
     badgeText: 'Wine'
   },
   {
@@ -172,6 +178,8 @@ export const CLASSICS_AND_WINE = [
     category: 'By the Glass · Chilled House White',
     taste:
       'Crisp, bright, and refreshing chilled white wine with clean citrus, orchard fruit, and a lively mineral finish.',
+    image: 'https://images.pexels.com/photos/14075662/pexels-photo-14075662.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Chilled glass of crisp white wine on a wooden table in soft evening lighting',
     badgeText: 'Wine'
   },
   {
@@ -180,6 +188,8 @@ export const CLASSICS_AND_WINE = [
     category: 'By the Glass · Chilled Bubbles',
     taste:
       'Light, effervescent chilled sparkling wine with fine bubbles and a crisp, celebratory finish.',
+    image: 'https://images.pexels.com/photos/17563818/pexels-photo-17563818.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Chilled sparkling wine in a crystal glass with holiday red berries in a dark lounge setting',
     badgeText: 'Bubbles'
   }
 ];
@@ -209,6 +219,8 @@ export const FOOD_ITEMS = [
     category: 'Trader Joe’s · Fresh from the Oven',
     description:
       'Warm, golden-crusted French baguette from Trader Joe’s—baked crisp on the outside with a soft, airy crumb inside.',
+    image: 'https://images.pexels.com/photos/15834923/pexels-photo-15834923.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Freshly baked golden-crusted French baguette on a rustic wooden board',
     badgeText: 'From the Oven'
   },
   {
@@ -217,8 +229,8 @@ export const FOOD_ITEMS = [
     category: 'Optional · Vegetarian · No Meat',
     description:
       'Tender wagon-wheel rotelle pasta coated in a rich, savory tomato basil sauce—completely vegetarian with no meat.',
-    image: 'images/food/tomato-rotelle-pasta.svg',
-    imageAlt: 'Wagon-wheel rotelle pasta in rich red tomato basil sauce with no meat in a dark ceramic bowl',
+    image: 'https://images.pexels.com/photos/19805084/pexels-photo-19805084.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Vegetarian Italian pasta in rich red tomato basil sauce on a dark ceramic plate, no meat',
     badgeText: 'Optional'
   },
   {
@@ -226,9 +238,9 @@ export const FOOD_ITEMS = [
     name: 'Cake',
     category: 'Tonight’s Dessert',
     description:
-      'A celebratory slice of cake to finish off the holiday evening on a sweet note.',
-    image: 'images/food/holiday-cake.svg',
-    imageAlt: 'Slice of layered festive holiday cake with cream frosting and berries on a dark stoneware plate',
+      'A celebratory slice of holiday cake to finish off the evening on a sweet note.',
+    image: 'https://images.pexels.com/photos/6547056/pexels-photo-6547056.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Slice of festive chocolate holiday cake on a plate with warm Christmas decor',
     badgeText: 'Dessert'
   }
 ];
