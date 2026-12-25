@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="speakeasy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home Cocktail &amp; Bites Menu</title>
+  <meta name="description" content="Light &amp; refreshing house cocktails paired with curated small plates—preview tonight's drinks and bites before you arrive." />
+  <meta name="theme-color" content="#120f0d" />
+
+  <!-- Open Graph / Social Link Preview (for iMessage, WhatsApp, etc.) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Home Cocktail &amp; Bites Menu" />
+  <meta property="og:description" content="Light &amp; refreshing house cocktails paired with curated small plates—preview tonight's drinks and bites." />
+  <meta property="og:url" content="https://00longma00.github.io/house-menu/" />
+  <meta property="og:image" content="https://00longma00.github.io/house-menu/images/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Home Cocktail &amp; Bites Menu" />
+  <meta name="twitter:description" content="Light &amp; refreshing house cocktails paired with curated small plates." />
+  <meta name="twitter:image" content="https://00longma00.github.io/house-menu/images/og-preview.jpg" />
+
+  <!-- Inline Coupe Glass Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120f0d'/%3E%3Cpath d='M16 18 C16 31 24 37 32 37 C40 37 48 31 48 18 Z' fill='none' stroke='%23ddb56b' stroke-width='3'/%3E%3Cline x1='32' y1='37' x2='32' y2='50' stroke='%23ddb56b' stroke-width='3'/%3E%3Cline x1='22' y1='50' x2='42' y2='50' stroke='%23ddb56b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Editorial Speakeasy Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" />
+
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <!-- Ambient Accent Layer (warm string lights, etc.) -->
+  <div id="ambient-layer" aria-hidden="true"></div>
+
+  <div class="page-shell">
+    <header class="hero">
+      <p id="hero-eyebrow" class="hero-eyebrow">House Bar &amp; Kitchen</p>
+      <h1 id="hero-title" class="hero-title">Home Cocktail &amp; Bites Menu</h1>
+      <p id="hero-subtitle" class="hero-subtitle">Light &amp; Refreshing Options</p>
+      <div class="hero-rule" aria-hidden="true"><span class="hero-diamond"></span></div>
+      <p id="hero-note" class="hero-note"></p>
+    </header>
+
+    <div class="menu-nav-wrap">
+      <nav id="menu-nav" class="menu-nav" aria-label="Menu sections"></nav>
+    </div>
+
+    <main>
+      <section id="cocktails-section" class="menu-section" aria-labelledby="cocktails-heading">
+        <div class="section-header">
+          <h2 id="cocktails-heading" class="section-title">Cocktails</h2>
+          <span id="cocktails-meta" class="section-meta">7 House Pours</span>
+        </div>
+        <div id="cocktails-list" class="card-stack"></div>
+      </section>
+
+      <section id="food-section" class="menu-section" aria-labelledby="food-heading">
+        <div class="section-header">
+          <h2 id="food-heading" class="section-title">Food &amp; Bites</h2>
+          <span id="food-meta" class="section-meta">4 Small Plates</span>
+        </div>
+        <div id="food-list" class="card-stack"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <button type="button" id="footer-qr-btn" class="footer-qr-link">Display Bar Counter QR Card</button>
+      <span>Crafted to order · Enjoy responsibly</span>
+    </footer>
+  </div>
+
+  <!-- Bar Counter QR Code Modal -->
+  <div id="qr-modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-top">
+        <h2 id="qr-modal-title" class="modal-heading">Bar Counter QR</h2>
+        <button type="button" id="qr-modal-close" class="modal-close" aria-label="Close QR card">✕</button>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-card-eyebrow">Scan for Tonight’s Menu</div>
+        <h3 id="qr-card-title" class="qr-card-title">Home Cocktail &amp; Bites Menu</h3>
+        <div id="qr-code-box" class="qr-code-box" aria-label="QR code to open the menu"></div>
+        <p id="qr-card-url" class="qr-card-url"></p>
+        <p class="qr-card-caption">Point your phone camera here to browse cocktails &amp; bites</p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="qr-copy-link-btn" class="modal-action-btn modal-action-primary">Copy Menu Link</button>
+        <button type="button" id="qr-print-btn" class="modal-action-btn">Print Bar Card</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
