@@ -32,7 +32,7 @@ function renderNav() {
 
   buttons.push(`
     <button type="button" id="tab-all" class="nav-btn is-active" data-view="all">
-      Full Menu
+      <span class="nav-label-full">Full Menu</span><span class="nav-label-short">All</span>
     </button>
     <button type="button" id="tab-cocktails" class="nav-btn" data-view="cocktails">
       Cocktails <span class="nav-count">${COCKTAILS.length}</span>
@@ -42,7 +42,7 @@ function renderNav() {
   if (CLASSICS_AND_WINE.length) {
     buttons.push(`
       <button type="button" id="tab-cellar" class="nav-btn" data-view="cellar">
-        Wine &amp; Spirits <span class="nav-count">${CLASSICS_AND_WINE.length}</span>
+        <span class="nav-label-full">Wine &amp; Spirits</span><span class="nav-label-short">Wine &amp; Spirits</span> <span class="nav-count">${CLASSICS_AND_WINE.length}</span>
       </button>
     `);
   }
@@ -50,7 +50,7 @@ function renderNav() {
   if (SITE_CONFIG.features.foodSection) {
     buttons.push(`
       <button type="button" id="tab-food" class="nav-btn" data-view="food">
-        Food &amp; Bites <span class="nav-count">${FOOD_ITEMS.length}</span>
+        <span class="nav-label-full">Food &amp; Bites</span><span class="nav-label-short">Food</span> <span class="nav-count">${FOOD_ITEMS.length}</span>
       </button>
     `);
   }
@@ -58,14 +58,14 @@ function renderNav() {
   if (SITE_CONFIG.features.qrCode) {
     buttons.push(`
       <span class="nav-divider" aria-hidden="true"></span>
-      <button type="button" id="open-qr-nav-btn" class="nav-btn nav-qr-btn" aria-haspopup="dialog">
+      <button type="button" id="open-qr-nav-btn" class="nav-btn nav-qr-btn" aria-haspopup="dialog" aria-label="Bar Counter QR">
         <svg class="nav-qr-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect x="3" y="3" width="7" height="7"></rect>
           <rect x="14" y="3" width="7" height="7"></rect>
           <rect x="3" y="14" width="7" height="7"></rect>
           <path d="M14 14h3v3h-3zM18 18h3v3h-3zM21 14h-3M14 21h3"></path>
         </svg>
-        Bar Counter QR
+        <span class="nav-qr-label">Bar Counter QR</span>
       </button>
     `);
   }

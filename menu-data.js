@@ -201,8 +201,8 @@ export const FOOD_ITEMS = [
     category: 'Snacks · Grazing & Shareable',
     description:
       'An inviting spread of cured meats, cheeses, crackers, and bites laid out for grazing alongside cocktails and wine.',
-    image: 'https://images.pexels.com/photos/4992661/pexels-photo-4992661.jpeg?auto=compress&cs=tinysrgb&w=900',
-    imageAlt: 'Rustic wooden charcuterie board arranged with brie, cured meats, grapes, nuts, and fresh herbs',
+    image: 'https://images.pexels.com/photos/5732759/pexels-photo-5732759.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Rustic wooden charcuterie board loaded with sliced cured meats, camembert, goat cheese, and snacks',
     badgeText: 'Snack'
   },
   {
