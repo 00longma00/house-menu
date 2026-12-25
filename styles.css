@@ -465,6 +465,34 @@ body::before {
     0 18px 44px rgba(221, 181, 107, 0.22);
 }
 
+.menu-card--editorial {
+  grid-template-columns: 1fr;
+  padding: 22px 24px;
+  background:
+    radial-gradient(ellipse 60% 100% at 100% 50%, rgba(221, 181, 107, 0.08), transparent 72%),
+    var(--bg-card);
+}
+
+.card-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.editorial-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--surface-hairline);
+  background: var(--accent-soft);
+}
+
 .card-media {
   position: relative;
   aspect-ratio: 4 / 3;

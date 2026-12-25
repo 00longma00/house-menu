@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   title: 'Home Cocktail & Bites Menu',
   subtitle: 'Light & Refreshing Options',
   welcomeNote:
-    'A curated preview of tonight’s pours and small plates. Settle in, browse what catches your eye, and let me know what you’d like first.',
+    'A preview of tonight’s house cocktails and dinner table. Settle in, browse what catches your eye, and let me know what you’d like first.',
   liveUrl: 'https://00longma00.github.io/house-menu/',
 
   // Swappable visual theme & ambient overlay (see site-themes.js for options)
@@ -22,7 +22,7 @@ export const SITE_CONFIG = {
   // Enabled guest features
   features: {
     foodSection: true,
-    pairings: true,
+    pairings: false,
     qrCode: true
   }
 };
@@ -41,8 +41,7 @@ export const COCKTAILS = [
     ],
     method: 'Build over ice, stir gently, garnish with lemon twist.',
     image: 'images/cocktails/mari-gold-citrus-spritz.jpg',
-    imageAlt: 'Mari Gold Citrus Spritz in a stemmed wine glass over clear ice with a lemon twist',
-    pairings: ['burrata-citrus-crostini']
+    imageAlt: 'Mari Gold Citrus Spritz in a stemmed wine glass over clear ice with a lemon twist'
   },
   {
     id: 'kokuto-plum-fizz',
@@ -58,8 +57,7 @@ export const COCKTAILS = [
     ],
     method: 'Shake first 3 with ice, strain over ice, top with bubbles.',
     image: 'images/cocktails/kokuto-plum-fizz.jpg',
-    imageAlt: 'Kokuto Plum Fizz in a crystal highball glass with dark plum hue and a lime wheel',
-    pairings: ['crispy-karaage-bites']
+    imageAlt: 'Kokuto Plum Fizz in a crystal highball glass with dark plum hue and a lime wheel'
   },
   {
     id: 'wanderlust-sake-cooler',
@@ -75,8 +73,7 @@ export const COCKTAILS = [
     ],
     method: 'Shake well with ice, strain into coupe or over ice.',
     image: 'images/cocktails/wanderlust-sake-cooler.jpg',
-    imageAlt: 'Wanderlust Sake Cooler served in a chilled crystal coupe with a floating lemon wheel',
-    pairings: ['yuzu-salmon-crudo']
+    imageAlt: 'Wanderlust Sake Cooler served in a chilled crystal coupe with a floating lemon wheel'
   },
   {
     id: 'noir-margarita-spritz',
@@ -93,8 +90,7 @@ export const COCKTAILS = [
     ],
     method: 'Shake first 4 with ice, strain over ice, top with bubbles.',
     image: 'images/cocktails/noir-margarita-spritz.jpg',
-    imageAlt: 'Noir Margarita Spritz in a cut crystal rocks glass over ice with a lime wheel',
-    pairings: ['charred-street-corn-dip']
+    imageAlt: 'Noir Margarita Spritz in a cut crystal rocks glass over ice with a lime wheel'
   },
   {
     id: 'grand-citrus-rum-highball',
@@ -111,8 +107,7 @@ export const COCKTAILS = [
     ],
     method: 'Shake first 4 with ice, strain over ice, top with bubbles.',
     image: 'images/cocktails/grand-citrus-rum-highball.jpg',
-    imageAlt: 'Grand Citrus Rum Highball in a tall highball glass garnished with orange twist and lime',
-    pairings: ['charred-street-corn-dip']
+    imageAlt: 'Grand Citrus Rum Highball in a tall highball glass garnished with orange twist and lime'
   },
   {
     id: 'daiquiri',
@@ -127,8 +122,7 @@ export const COCKTAILS = [
     ],
     method: 'Shake well with ice, strain into chilled coupe, garnish with lime.',
     image: 'images/cocktails/daiquiri.jpg',
-    imageAlt: 'Classic Daiquiri served up in a chilled coupe glass with a fresh lime wheel',
-    pairings: ['crispy-karaage-bites']
+    imageAlt: 'Classic Daiquiri served up in a chilled coupe glass with a fresh lime wheel'
   },
   {
     id: 'aperol-spritz',
@@ -143,51 +137,35 @@ export const COCKTAILS = [
     ],
     method: 'Build over ice in wine glass, stir gently, garnish with orange slice.',
     image: 'images/cocktails/aperol-spritz.jpg',
-    imageAlt: 'Vibrant orange Aperol Spritz over ice in a crystal wine glass with an orange slice',
-    pairings: ['burrata-citrus-crostini']
+    imageAlt: 'Vibrant orange Aperol Spritz over ice in a crystal wine glass with an orange slice'
   }
 ];
 
-// Starter Food & Bites lineup — replace freely with tonight's actual dishes!
 export const FOOD_ITEMS = [
   {
-    id: 'burrata-citrus-crostini',
-    name: 'Burrata & Citrus Crostini',
-    category: 'Small Plate · Vegetarian',
+    id: 'new-york-steak',
+    name: 'New York Steak',
+    category: 'Tonight’s Main',
     description:
-      'Creamy hand-torn burrata over toasted artisanal sourdough, finished with golden olive oil, flaky sea salt, fresh basil, and candied orange zest.',
-    image: 'images/food/burrata-crostini.jpg',
-    imageAlt: 'Creamy burrata on toasted sourdough crostini with olive oil and orange zest',
-    pairings: ['mari-gold-citrus-spritz', 'aperol-spritz']
+      'Rich, juicy seared New York strip steak, sliced to share and finished with flaky sea salt and cracked black pepper.',
+    image: 'images/food/new-york-steak.jpg',
+    imageAlt: 'Seared New York strip steak sliced on a dark stoneware platter with flaky sea salt and thyme'
   },
   {
-    id: 'crispy-karaage-bites',
-    name: 'Crispy Chicken Karaage',
-    category: 'Warm Bite · Shareable',
+    id: 'pickled-red-and-green-peppers',
+    name: 'Pickled Red & Green Peppers',
+    category: 'Crisp & Tangy Side',
     description:
-      'Golden Japanese-style crispy marinated chicken bites served piping hot with fresh lemon wedges and chilled creamy yuzu dipping sauce.',
-    image: 'images/food/crispy-karaage.jpg',
-    imageAlt: 'Golden crispy Japanese chicken karaage bites with lemon wedges and dipping sauce',
-    pairings: ['kokuto-plum-fizz', 'daiquiri']
+      'Bright, zesty pickled red and green peppers—crisp, tangy, and refreshing alongside the steak and drinks.',
+    image: 'images/food/pickled-peppers.jpg',
+    imageAlt: 'Sliced pickled red and green peppers in a matte dark ceramic bowl'
   },
   {
-    id: 'yuzu-salmon-crudo',
-    name: 'Yuzu Salmon Crudo',
-    category: 'Chilled Plate · Gluten-Free',
+    id: 'baked-baguette',
+    name: 'Baked Baguette',
+    category: 'Trader Joe’s · Fresh from the Oven',
     description:
-      'Delicately sliced chilled salmon dressed with bright citrus yuzu vinaigrette, paper-thin jalapeño, microgreens, and toasted sesame.',
-    image: 'images/food/yuzu-salmon-crudo.jpg',
-    imageAlt: 'Thinly sliced salmon crudo on dark slate with yuzu citrus oil and microgreens',
-    pairings: ['wanderlust-sake-cooler']
-  },
-  {
-    id: 'charred-street-corn-dip',
-    name: 'Charred Street Corn Dip',
-    category: 'Warm Skillet · Vegetarian · Gluten-Free',
-    description:
-      'Smoky fire-charred sweet corn folded with lime crema, crumbled cotija cheese, mild chili dust, and warm crispy tortilla chips.',
-    image: 'images/food/charred-corn-dip.jpg',
-    imageAlt: 'Warm charred street corn dip in a cast-iron skillet with cotija, lime, and tortilla chips',
-    pairings: ['noir-margarita-spritz', 'grand-citrus-rum-highball']
+      'Warm, golden-crusted French baguette from Trader Joe’s—baked crisp on the outside with a soft, airy crumb inside.',
+    badgeText: 'From the Oven'
   }
 ];

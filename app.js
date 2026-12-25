@@ -131,24 +131,34 @@ function renderFood() {
     return;
   }
 
-  document.getElementById('food-meta').textContent = `${FOOD_ITEMS.length} Small Plates`;
+  document.getElementById('food-meta').textContent = `${FOOD_ITEMS.length} Tonight`;
   const container = document.getElementById('food-list');
 
-  container.innerHTML = FOOD_ITEMS.map((dish) => `
-    <article class="menu-card" id="item-${escapeHtml(dish.id)}">
-      <div class="card-media">
-        <img src="${escapeHtml(dish.image)}" alt="${escapeHtml(dish.imageAlt)}" decoding="async" />
-      </div>
-      <div class="card-body">
-        <div class="card-head">
-          <h3 class="card-title">${escapeHtml(dish.name)}</h3>
-          <span class="card-subtitle">${escapeHtml(dish.category)}</span>
+  container.innerHTML = FOOD_ITEMS.map((dish) => {
+    const hasImage = Boolean(dish.image);
+    const mediaHtml = hasImage
+      ? `<div class="card-media">
+           <img src="${escapeHtml(dish.image)}" alt="${escapeHtml(dish.imageAlt || dish.name)}" decoding="async" />
+         </div>`
+      : '';
+
+    return `
+      <article class="menu-card ${hasImage ? '' : 'menu-card--editorial'}" id="item-${escapeHtml(dish.id)}">
+        ${mediaHtml}
+        <div class="card-body">
+          <div class="card-head">
+            <div class="card-title-row">
+              <h3 class="card-title">${escapeHtml(dish.name)}</h3>
+              ${dish.badgeText ? `<span class="editorial-tag">${escapeHtml(dish.badgeText)}</span>` : ''}
+            </div>
+            <span class="card-subtitle">${escapeHtml(dish.category)}</span>
+          </div>
+          <p class="card-taste">${escapeHtml(dish.description)}</p>
+          ${buildPairingsMarkup(dish.pairings)}
         </div>
-        <p class="card-taste">${escapeHtml(dish.description)}</p>
-        ${buildPairingsMarkup(dish.pairings)}
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
 }
 
 function setActiveView(view) {
