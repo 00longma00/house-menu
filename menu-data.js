@@ -6,18 +6,18 @@
 // ============================================================================
 
 export const SITE_CONFIG = {
-  eyebrow: 'House Bar & Kitchen',
+  eyebrow: '🎄 Holiday Edition · House Bar & Kitchen',
   title: 'Home Cocktail & Bites Menu',
   subtitle: 'Cocktails, Wine & Tonight’s Table',
   welcomeNote:
-    'A preview of tonight’s house cocktails, spirits, wine, and dinner table. Settle in, browse what catches your eye, and let me know what you’d like first.',
+    'Merry Christmas! Here’s a preview of tonight’s house cocktails, spirits, wine, and dinner table. Settle in, browse what catches your eye, and let me know what you’d like first.',
   liveUrl: 'https://00longma00.github.io/house-menu/',
 
   // Swappable visual theme & ambient overlay (see site-themes.js for options)
-  // Themes: 'speakeasy' | 'aperitivo' | 'izakaya' | 'bistro'
-  // Accents: 'string_lights' | 'holiday_lights' | 'evening_glow' | 'botanical' | 'none'
-  activeTheme: 'speakeasy',
-  activeAccent: 'string_lights',
+  // Themes: 'christmas' | 'speakeasy' | 'aperitivo' | 'izakaya' | 'bistro'
+  // Accents: 'christmas_lights' | 'string_lights' | 'evening_glow' | 'botanical' | 'none'
+  activeTheme: 'christmas',
+  activeAccent: 'christmas_lights',
 
   // Enabled guest features
   features: {

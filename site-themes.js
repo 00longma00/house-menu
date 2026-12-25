@@ -12,6 +12,11 @@ export const SITE_THEMES = {
     label: 'Midnight Speakeasy',
     metaThemeColor: '#120f0d'
   },
+  christmas: {
+    id: 'christmas',
+    label: 'Christmas Holiday Lounge',
+    metaThemeColor: '#0c1b14'
+  },
   aperitivo: {
     id: 'aperitivo',
     label: 'Sunlit Aperitivo',
@@ -29,6 +34,22 @@ export const SITE_THEMES = {
   }
 };
 
+const CORNER_DECORATIONS = {
+  pine_holly: (transform = 'none') => `
+    <svg viewBox="0 0 64 64" class="ambient-holly-svg" style="transform:${transform};" aria-hidden="true">
+      <path d="M4 8 Q24 14 48 8" stroke="#166534" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <path d="M8 4 Q14 24 8 48" stroke="#15803d" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+      <path d="M8 8 Q22 22 34 29" stroke="#22c55e" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <path d="M18 9 L23 3 M28 10 L34 4 M9 18 L3 23 M10 28 L4 34" stroke="#22c55e" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="15" cy="15" r="4.8" fill="#dc2626"/>
+      <circle cx="22" cy="13" r="3.9" fill="#ef4444"/>
+      <circle cx="13" cy="22" r="3.9" fill="#b91c1c"/>
+      <circle cx="14" cy="14" r="1.25" fill="#fecaca"/>
+      <circle cx="21" cy="12" r="1.05" fill="#fecaca"/>
+      <circle cx="30" cy="25" r="3.1" fill="#facc15" stroke="#b45309" stroke-width="0.7"/>
+    </svg>`
+};
+
 export const AMBIENT_ACCENTS = {
   none: {
     id: 'none',
@@ -40,27 +61,35 @@ export const AMBIENT_ACCENTS = {
     type: 'string_lights',
     spacingPx: 54,
     wireColor: 'rgba(180, 146, 94, 0.45)',
+    socketColor: '#6b563a',
     palette: [
-      { body: '#f6cf7f', core: '#fffbeb', halo: '#f59e0b', stroke: '#b45309' }, // warm champagne
-      { body: '#fbbf24', core: '#fefce8', halo: '#d97706', stroke: '#92400e' }, // edison gold
-      { body: '#fed7aa', core: '#fff7ed', halo: '#ea580c', stroke: '#9a3412' }, // soft candle ivory
-      { body: '#f59e0b', core: '#fef3c7', halo: '#d97706', stroke: '#b45309' }, // honey amber
-      { body: '#fde68a', core: '#ffffff', halo: '#eab308', stroke: '#a16207' }  // pale glow
+      { body: '#f6cf7f', core: '#fffbeb', halo: '#f59e0b', stroke: '#b45309' },
+      { body: '#fbbf24', core: '#fefce8', halo: '#d97706', stroke: '#92400e' },
+      { body: '#fed7aa', core: '#fff7ed', halo: '#ea580c', stroke: '#9a3412' },
+      { body: '#f59e0b', core: '#fef3c7', halo: '#d97706', stroke: '#b45309' },
+      { body: '#fde68a', core: '#ffffff', halo: '#eab308', stroke: '#a16207' }
     ]
   },
-  // Optional multicolor festive lights preset (swap activeAccent to 'holiday_lights')
-  holiday_lights: {
-    id: 'holiday_lights',
+  // Colorful Christmas string lights + pine/holly garlands + gentle falling snow
+  christmas_lights: {
+    id: 'christmas_lights',
     type: 'string_lights',
-    spacingPx: 50,
-    wireColor: 'rgba(34, 84, 61, 0.65)',
+    spacingPx: 46,
+    wireColor: 'rgba(34, 197, 94, 0.65)',
+    socketColor: '#14532d',
+    corners: 'pine_holly',
     palette: [
-      { body: '#ef4444', core: '#fee2e2', halo: '#ef4444', stroke: '#b91c1c' },
-      { body: '#facc15', core: '#fefce8', halo: '#f59e0b', stroke: '#ca8a04' },
-      { body: '#22c55e', core: '#dcfce7', halo: '#16a34a', stroke: '#15803d' },
-      { body: '#38bdf8', core: '#e0f2fe', halo: '#0284c7', stroke: '#0369a1' },
-      { body: '#fb923c', core: '#ffedd5', halo: '#f97316', stroke: '#c2410c' }
-    ]
+      { body: '#ef4444', core: '#fee2e2', halo: '#ef4444', stroke: '#b91c1c' }, // ruby red
+      { body: '#facc15', core: '#fefce8', halo: '#f59e0b', stroke: '#ca8a04' }, // warm gold
+      { body: '#22c55e', core: '#dcfce7', halo: '#16a34a', stroke: '#15803d' }, // emerald green
+      { body: '#38bdf8', core: '#e0f2fe', halo: '#0284c7', stroke: '#0369a1' }, // winter blue
+      { body: '#fb923c', core: '#ffedd5', halo: '#f97316', stroke: '#c2410c' }  // warm amber
+    ],
+    particles: {
+      chars: ['❄', '❅', '✦'],
+      colors: ['#e0f2fe', '#fef08a', '#bbf7d0'],
+      count: 18
+    }
   },
   evening_glow: {
     id: 'evening_glow',
@@ -74,15 +103,15 @@ export const AMBIENT_ACCENTS = {
 
 function buildStringLightStrand(width, cfg) {
   const safeW = Math.max(320, Math.round(width));
-  const margin = 12;
+  const margin = 14;
   const usable = Math.max(160, safeW - margin * 2);
-  const count = Math.max(6, Math.round(usable / (cfg.spacingPx || 54)));
+  const count = Math.max(7, Math.round(usable / (cfg.spacingPx || 50)));
   const step = usable / count;
 
-  const yWire = 5;
-  const ySag = 17;
-  const ySocket = 15;
-  const yBulb = 20;
+  const yWire = 6;
+  const ySag = 18;
+  const ySocket = 16;
+  const yBulb = 21;
 
   let wirePath = `M ${margin} ${yWire}`;
   const groups = ['', '', ''];
@@ -95,34 +124,53 @@ function buildStringLightStrand(width, cfg) {
     const xStr = xm.toFixed(1);
 
     wirePath += ` Q ${xStr} ${ySag} ${x2.toFixed(1)} ${yWire}`;
-
-    // Tiny brass socket cap
-    sockets += `<rect x="${(xm - 2.2).toFixed(1)}" y="${(ySocket - 2).toFixed(1)}" width="4.4" height="4.2" rx="1" fill="#6b563a"/>`;
+    sockets += `<rect x="${(xm - 2.3).toFixed(1)}" y="${(ySocket - 2).toFixed(1)}" width="4.6" height="4.4" rx="1" fill="${cfg.socketColor || '#6b563a'}"/>`;
 
     const c = cfg.palette[i % cfg.palette.length];
     const gIdx = i % 3;
     groups[gIdx] +=
-      `<circle cx="${xStr}" cy="${yBulb}" r="13.5" fill="${c.halo}" fill-opacity="0.18"/>` +
-      `<circle cx="${xStr}" cy="${yBulb}" r="6.8" fill="${c.body}" fill-opacity="0.34"/>` +
-      `<circle cx="${xStr}" cy="${yBulb}" r="3.6" fill="${c.body}" stroke="${c.stroke}" stroke-width="0.6"/>` +
-      `<circle cx="${(xm - 0.9).toFixed(1)}" cy="${(yBulb - 1).toFixed(1)}" r="1.35" fill="${c.core}" fill-opacity="0.95"/>`;
+      `<circle cx="${xStr}" cy="${yBulb}" r="14.5" fill="${c.halo}" fill-opacity="0.24"/>` +
+      `<circle cx="${xStr}" cy="${yBulb}" r="7.4" fill="${c.body}" fill-opacity="0.42"/>` +
+      `<circle cx="${xStr}" cy="${yBulb}" r="4.0" fill="${c.body}" stroke="${c.stroke}" stroke-width="0.65"/>` +
+      `<circle cx="${(xm - 1.0).toFixed(1)}" cy="${(yBulb - 1.1).toFixed(1)}" r="1.45" fill="${c.core}" fill-opacity="0.95"/>`;
   }
 
   const wireSvg =
-    `<svg viewBox="0 0 ${safeW} 38" width="${safeW}" height="38" class="ambient-strand-svg" aria-hidden="true">` +
-      `<path d="${wirePath}" fill="none" stroke="${cfg.wireColor}" stroke-width="1.35"/>` +
+    `<svg viewBox="0 0 ${safeW} 40" width="${safeW}" height="40" class="ambient-strand-svg" aria-hidden="true">` +
+      `<path d="${wirePath}" fill="none" stroke="${cfg.wireColor}" stroke-width="1.6"/>` +
       sockets +
     `</svg>`;
 
   const bulbLayers = groups
     .map((markup, idx) =>
       markup
-        ? `<svg viewBox="0 0 ${safeW} 38" width="${safeW}" height="38" class="ambient-strand-svg ambient-strand-layer ambient-twinkle-${idx}" aria-hidden="true">${markup}</svg>`
+        ? `<svg viewBox="0 0 ${safeW} 40" width="${safeW}" height="40" class="ambient-strand-svg ambient-strand-layer ambient-twinkle-${idx}" aria-hidden="true">${markup}</svg>`
         : ''
     )
     .join('');
 
-  return `<div class="ambient-string-lights">${wireSvg}${bulbLayers}</div>`;
+  const cornerFn = cfg.corners ? CORNER_DECORATIONS[cfg.corners] : null;
+  const cornersMarkup = cornerFn
+    ? `<div class="ambient-corner ambient-corner-tl">${cornerFn('none')}</div>` +
+      `<div class="ambient-corner ambient-corner-tr">${cornerFn('scaleX(-1)')}</div>`
+    : '';
+
+  return `<div class="ambient-string-lights">${wireSvg}${bulbLayers}</div>${cornersMarkup}`;
+}
+
+function buildParticlesMarkup(particlesCfg) {
+  if (!particlesCfg) return '';
+  const { chars, colors, count } = particlesCfg;
+  const spans = Array.from({ length: count }, (_, i) => {
+    const left = ((i * 5.7 + 4) % 92).toFixed(1);
+    const delay = ((i * 0.9) % 9).toFixed(1);
+    const dur = (9.5 + (i % 5) * 1.9).toFixed(1);
+    const size = 10 + (i % 3) * 3;
+    const ch = chars[i % chars.length];
+    const color = colors[i % colors.length];
+    return `<span class="ambient-snow-particle" style="left:${left}%;font-size:${size}px;color:${color};animation-delay:-${delay}s;animation-duration:${dur}s;">${ch}</span>`;
+  }).join('');
+  return `<div id="ambient-snow-layer" class="ambient-snow-layer" aria-hidden="true">${spans}</div>`;
 }
 
 function buildBotanicalCorners() {
@@ -140,7 +188,7 @@ function buildBotanicalCorners() {
   );
 }
 
-export function applySiteTheme({ themeId = 'speakeasy', accentId = 'string_lights' } = {}) {
+export function applySiteTheme({ themeId = 'christmas', accentId = 'christmas_lights' } = {}) {
   const theme = SITE_THEMES[themeId] || SITE_THEMES.speakeasy;
   const accent = AMBIENT_ACCENTS[accentId] || AMBIENT_ACCENTS.none;
 
@@ -153,6 +201,13 @@ export function applySiteTheme({ themeId = 'speakeasy', accentId = 'string_light
 
   const host = document.getElementById('ambient-layer');
   if (!host) return;
+
+  // Manage background snowfall layer cleanly
+  const existingSnow = document.getElementById('ambient-snow-layer');
+  if (existingSnow) existingSnow.remove();
+  if (accent.particles) {
+    document.body.insertAdjacentHTML('afterbegin', buildParticlesMarkup(accent.particles));
+  }
 
   const renderAccent = () => {
     if (accent.type === 'none') {
@@ -174,7 +229,6 @@ export function applySiteTheme({ themeId = 'speakeasy', accentId = 'string_light
 
   renderAccent();
 
-  // Keep string-light bulbs perfectly circular on viewport resize
   let resizeTimer = null;
   window.addEventListener('resize', () => {
     if (accent.type !== 'string_lights') return;

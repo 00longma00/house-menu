@@ -38,6 +38,161 @@
   --shadow-modal: 0 28px 70px rgba(0, 0, 0, 0.65);
 }
 
+/* ============================================================================
+   CHRISTMAS HOLIDAY LOUNGE THEME (Rich Evergreen, Cranberry Red, Warm Gold)
+   ============================================================================ */
+[data-theme="christmas"] {
+  --bg-base: #0c1b14;
+  --bg-elevated: #142a20;
+  --bg-card: rgba(18, 39, 29, 0.9);
+  --bg-card-hover: rgba(24, 51, 38, 0.96);
+  --bg-header: rgba(13, 29, 21, 0.9);
+  --bg-ambient:
+    radial-gradient(ellipse 68% 36% at 14% 4%, rgba(220, 38, 38, 0.22), transparent 62%),
+    radial-gradient(ellipse 64% 38% at 86% 6%, rgba(22, 163, 74, 0.22), transparent 64%),
+    radial-gradient(ellipse 56% 36% at 50% 44%, rgba(250, 204, 21, 0.09), transparent 66%),
+    radial-gradient(ellipse 60% 42% at 80% 88%, rgba(220, 38, 38, 0.14), transparent 65%),
+    radial-gradient(ellipse 52% 40% at 18% 85%, rgba(34, 197, 94, 0.14), transparent 65%),
+    #0c1b14;
+
+  --surface-hairline: rgba(245, 196, 81, 0.28);
+  --surface-hairline-strong: rgba(239, 68, 68, 0.62);
+  --surface-subtle: rgba(255, 250, 240, 0.06);
+
+  --text-primary: #fdf8ef;
+  --text-secondary: #dce8df;
+  --text-muted: #9eb7a7;
+
+  --accent: #f5c451;
+  --accent-bright: #fde087;
+  --accent-soft: rgba(245, 196, 81, 0.14);
+  --accent-contrast: #19120b;
+
+  --holiday-red: #dc2626;
+  --holiday-red-deep: #b91c1c;
+  --holiday-red-soft: rgba(220, 38, 38, 0.2);
+  --holiday-green: #22c55e;
+  --holiday-green-deep: #15803d;
+  --holiday-green-soft: rgba(34, 197, 94, 0.18);
+  --holiday-blue: #38bdf8;
+}
+
+/* Festive Christmas visual highlights */
+[data-theme="christmas"] .hero-eyebrow {
+  color: #fca5a5;
+}
+
+[data-theme="christmas"] .hero-subtitle {
+  color: #fde047;
+}
+
+[data-theme="christmas"] .hero-rule::before {
+  background: linear-gradient(90deg, transparent, #ef4444, #facc15);
+}
+
+[data-theme="christmas"] .hero-rule::after {
+  background: linear-gradient(90deg, #facc15, #22c55e, transparent);
+}
+
+[data-theme="christmas"] .hero-diamond {
+  background: #ef4444;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.7);
+}
+
+[data-theme="christmas"] .menu-nav {
+  border-color: rgba(245, 196, 81, 0.34);
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(220, 38, 38, 0.18);
+}
+
+[data-theme="christmas"] .nav-btn.is-active {
+  background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(220, 38, 38, 0.42);
+}
+
+[data-theme="christmas"] .nav-qr-btn {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: rgba(74, 222, 128, 0.42);
+  color: #bbf7d0;
+}
+
+[data-theme="christmas"] .nav-qr-btn:hover {
+  background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+  border-color: #22c55e;
+  color: #ffffff;
+}
+
+[data-theme="christmas"] .section-header {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, #dc2626 0%, #f5c451 48%, #22c55e 100%) 1;
+}
+
+[data-theme="christmas"] .section-meta {
+  color: #86efac;
+}
+
+[data-theme="christmas"] .menu-card {
+  border-color: rgba(245, 196, 81, 0.26);
+  background:
+    linear-gradient(135deg, rgba(220, 38, 38, 0.08) 0%, rgba(18, 39, 29, 0.92) 48%, rgba(22, 163, 74, 0.1) 100%);
+}
+
+[data-theme="christmas"] .menu-card:hover {
+  border-color: rgba(250, 204, 21, 0.56);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.42),
+    0 0 24px rgba(220, 38, 38, 0.14);
+}
+
+[data-theme="christmas"] .card-subtitle {
+  color: #86efac;
+}
+
+[data-theme="christmas"] .spec-dot {
+  color: #f87171;
+}
+
+[data-theme="christmas"] .editorial-tag {
+  background: rgba(220, 38, 38, 0.2);
+  border-color: rgba(248, 113, 113, 0.45);
+  color: #fecaca;
+}
+
+[data-theme="christmas"] .card-grid-two > .menu-card--pour:nth-child(even) .editorial-tag {
+  background: rgba(22, 163, 74, 0.22);
+  border-color: rgba(74, 222, 128, 0.45);
+  color: #bbf7d0;
+}
+
+[data-theme="christmas"] .card-grid-two > .menu-card--pour:last-child .editorial-tag {
+  background: rgba(245, 196, 81, 0.2);
+  border-color: rgba(250, 204, 21, 0.48);
+  color: #fef08a;
+}
+
+[data-theme="christmas"] .footer-qr-link {
+  border-color: rgba(74, 222, 128, 0.4);
+  color: #bbf7d0;
+}
+
+[data-theme="christmas"] .footer-qr-link:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+[data-theme="christmas"] .modal-action-primary {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border-color: #ef4444;
+  color: #ffffff;
+}
+
+[data-theme="christmas"] .modal-action-primary:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
 /* Swappable alternative themes (activate via menu-data.js -> activeTheme) */
 [data-theme="aperitivo"] {
   --bg-base: #fbf6ee;
@@ -199,19 +354,51 @@ body::before {
 }
 
 .ambient-corner {
-  position: fixed;
-  top: 10px;
+  position: absolute;
+  top: 2px;
   color: var(--accent);
-  opacity: 0.55;
+  opacity: 0.92;
+  z-index: 25;
 }
-.ambient-corner-tl { left: 10px; }
-.ambient-corner-tr { right: 10px; }
-.ambient-botanical-svg { width: 64px; height: 64px; }
+.ambient-corner-tl { left: 2px; }
+.ambient-corner-tr { right: 2px; }
+.ambient-botanical-svg { width: 64px; height: 64px; opacity: 0.55; }
+.ambient-holly-svg { width: 46px; height: 46px; display: block; overflow: visible; }
+@media (min-width: 640px) {
+  .ambient-holly-svg { width: 58px; height: 58px; }
+}
+
+.ambient-snow-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+@keyframes snowDrift {
+  0% { transform: translate3d(0, -18px, 0); opacity: 0; }
+  12% { opacity: 0.52; }
+  85% { opacity: 0.38; }
+  100% { transform: translate3d(20px, 104vh, 0); opacity: 0; }
+}
+
+.ambient-snow-particle {
+  position: absolute;
+  top: -18px;
+  user-select: none;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-name: snowDrift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .ambient-twinkle-0,
   .ambient-twinkle-1,
-  .ambient-twinkle-2 {
+  .ambient-twinkle-2,
+  .ambient-snow-particle {
     animation: none;
   }
 }
