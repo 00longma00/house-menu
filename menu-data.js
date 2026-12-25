@@ -196,6 +196,26 @@ export const CLASSICS_AND_WINE = [
 
 export const FOOD_ITEMS = [
   {
+    id: 'charcuterie-board',
+    name: 'Charcuterie Board',
+    category: 'Snacks · Grazing & Shareable',
+    description:
+      'An inviting spread of cured meats, cheeses, crackers, and bites laid out for grazing alongside cocktails and wine.',
+    image: 'https://images.pexels.com/photos/4992661/pexels-photo-4992661.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Rustic wooden charcuterie board arranged with brie, cured meats, grapes, nuts, and fresh herbs',
+    badgeText: 'Snack'
+  },
+  {
+    id: 'popcorn',
+    name: 'Popcorn',
+    category: 'Snacks · Light & Crisp',
+    description:
+      'Freshly popped, crisp bowl of popcorn for easy, casual snacking throughout the evening.',
+    image: 'https://images.pexels.com/photos/6422042/pexels-photo-6422042.jpeg?auto=compress&cs=tinysrgb&w=900',
+    imageAlt: 'Bowl filled with freshly popped crisp popcorn on a wooden table',
+    badgeText: 'Snack'
+  },
+  {
     id: 'new-york-steak',
     name: 'New York Steak',
     category: 'Tonight’s Main · Seared Whole',
