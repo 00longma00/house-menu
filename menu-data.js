@@ -210,5 +210,25 @@ export const FOOD_ITEMS = [
     description:
       'Warm, golden-crusted French baguette from Trader Joe’s—baked crisp on the outside with a soft, airy crumb inside.',
     badgeText: 'From the Oven'
+  },
+  {
+    id: 'tomato-rotelle-pasta',
+    name: 'Tomato Rotelle Pasta',
+    category: 'Optional · Vegetarian · No Meat',
+    description:
+      'Tender wagon-wheel rotelle pasta coated in a rich, savory tomato basil sauce—completely vegetarian with no meat.',
+    image: 'images/food/tomato-rotelle-pasta.svg',
+    imageAlt: 'Wagon-wheel rotelle pasta in rich red tomato basil sauce with no meat in a dark ceramic bowl',
+    badgeText: 'Optional'
+  },
+  {
+    id: 'holiday-cake',
+    name: 'Cake',
+    category: 'Tonight’s Dessert',
+    description:
+      'A celebratory slice of cake to finish off the holiday evening on a sweet note.',
+    image: 'images/food/holiday-cake.svg',
+    imageAlt: 'Slice of layered festive holiday cake with cream frosting and berries on a dark stoneware plate',
+    badgeText: 'Dessert'
   }
 ];
