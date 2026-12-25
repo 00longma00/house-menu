@@ -8,9 +8,9 @@
 export const SITE_CONFIG = {
   eyebrow: 'House Bar & Kitchen',
   title: 'Home Cocktail & Bites Menu',
-  subtitle: 'Light & Refreshing Options',
+  subtitle: 'Cocktails, Wine & Tonight’s Table',
   welcomeNote:
-    'A preview of tonight’s house cocktails and dinner table. Settle in, browse what catches your eye, and let me know what you’d like first.',
+    'A preview of tonight’s house cocktails, spirits, wine, and dinner table. Settle in, browse what catches your eye, and let me know what you’d like first.',
   liveUrl: 'https://00longma00.github.io/house-menu/',
 
   // Swappable visual theme & ambient overlay (see site-themes.js for options)
@@ -141,24 +141,67 @@ export const COCKTAILS = [
   }
 ];
 
+export const CLASSICS_AND_WINE = [
+  {
+    id: 'old-fashioned',
+    name: 'Old Fashioned',
+    category: 'Classic Cocktail · Whiskey & Bitters',
+    taste:
+      'Rich, smooth, and spirit-forward—warm whiskey stirred with aromatic bitters, a touch of sweetness, and expressed orange peel over ice.',
+    badgeText: 'Classic'
+  },
+  {
+    id: 'tequila',
+    name: 'Tequila',
+    category: 'Neat · On the Rocks · Lime',
+    taste:
+      'Clean, crisp silver tequila (Patrón Silver) with bright agave character—served neat, chilled, or over ice with a fresh lime wedge.',
+    badgeText: 'Spirit'
+  },
+  {
+    id: 'red-wine',
+    name: 'Red Wine',
+    category: 'By the Glass · House Red',
+    taste:
+      'Smooth, velvety house red poured at cellar temperature with rich dark fruit notes and a balanced finish.',
+    badgeText: 'Wine'
+  },
+  {
+    id: 'white-wine',
+    name: 'White Wine',
+    category: 'By the Glass · Chilled House White',
+    taste:
+      'Crisp, bright, and refreshing chilled white wine with clean citrus, orchard fruit, and a lively mineral finish.',
+    badgeText: 'Wine'
+  },
+  {
+    id: 'sparkling-wine',
+    name: 'Sparkling Wine',
+    category: 'By the Glass · Chilled Bubbles',
+    taste:
+      'Light, effervescent chilled sparkling wine with fine bubbles and a crisp, celebratory finish.',
+    badgeText: 'Bubbles'
+  }
+];
+
 export const FOOD_ITEMS = [
   {
     id: 'new-york-steak',
     name: 'New York Steak',
-    category: 'Tonight’s Main',
+    category: 'Tonight’s Main · Seared Whole',
     description:
-      'Rich, juicy seared New York strip steak, sliced to share and finished with flaky sea salt and cracked black pepper.',
+      'Whole, uncut New York strip steak finished with crisp sear marks and simple seasoning—served plain, no sauce.',
     image: 'images/food/new-york-steak.jpg',
-    imageAlt: 'Seared New York strip steak sliced on a dark stoneware platter with flaky sea salt and thyme'
+    imageAlt: 'Whole uncut New York strip steak with dark sear grill marks on a matte charcoal stoneware plate'
   },
   {
-    id: 'pickled-red-and-green-peppers',
-    name: 'Pickled Red & Green Peppers',
-    category: 'Crisp & Tangy Side',
+    id: 'mediterranean-bell-pepper-salad',
+    name: 'Mediterranean Bell Pepper Salad',
+    category: 'Fresh & Crisp Side',
     description:
-      'Bright, zesty pickled red and green peppers—crisp, tangy, and refreshing alongside the steak and drinks.',
-    image: 'images/food/pickled-peppers.jpg',
-    imageAlt: 'Sliced pickled red and green peppers in a matte dark ceramic bowl'
+      'Crisp red and green bell peppers tossed Mediterranean-style with olive oil, bright herb dressing, thinly sliced red onion, and fresh herbs.',
+    image: 'images/food/mediterranean-bell-pepper-salad.jpg',
+    imageAlt: 'Mediterranean salad with crisp red and green bell pepper strips, olive oil, red onion, and fresh parsley'
   },
   {
     id: 'baked-baguette',

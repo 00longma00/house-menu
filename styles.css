@@ -434,6 +434,20 @@ body::before {
   gap: 18px;
 }
 
+.card-grid-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.card-grid-two > .menu-card--pour:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.menu-card--pour {
+  align-items: start;
+}
+
 .menu-card {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
@@ -852,6 +866,10 @@ body::before {
 @media (max-width: 720px) {
   .page-shell {
     padding: 46px 15px 68px;
+  }
+
+  .card-grid-two {
+    grid-template-columns: 1fr;
   }
 
   .menu-card {

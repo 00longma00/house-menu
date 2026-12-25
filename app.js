@@ -1,11 +1,11 @@
-import { SITE_CONFIG, COCKTAILS, FOOD_ITEMS } from './menu-data.js';
+import { SITE_CONFIG, COCKTAILS, CLASSICS_AND_WINE, FOOD_ITEMS } from './menu-data.js';
 import { applySiteTheme } from './site-themes.js';
 
 const ALL_ITEMS_BY_ID = new Map(
-  [...COCKTAILS, ...FOOD_ITEMS].map((item) => [item.id, item])
+  [...COCKTAILS, ...CLASSICS_AND_WINE, ...FOOD_ITEMS].map((item) => [item.id, item])
 );
 
-let activeView = 'all'; // 'all' | 'cocktails' | 'food'
+let activeView = 'all'; // 'all' | 'cocktails' | 'cellar' | 'food'
 let qrRendered = false;
 
 function escapeHtml(text) {
@@ -30,22 +30,27 @@ function renderNav() {
   const nav = document.getElementById('menu-nav');
   const buttons = [];
 
-  if (SITE_CONFIG.features.foodSection) {
+  buttons.push(`
+    <button type="button" id="tab-all" class="nav-btn is-active" data-view="all">
+      Full Menu
+    </button>
+    <button type="button" id="tab-cocktails" class="nav-btn" data-view="cocktails">
+      Cocktails <span class="nav-count">${COCKTAILS.length}</span>
+    </button>
+  `);
+
+  if (CLASSICS_AND_WINE.length) {
     buttons.push(`
-      <button type="button" id="tab-all" class="nav-btn is-active" data-view="all">
-        Full Menu
-      </button>
-      <button type="button" id="tab-cocktails" class="nav-btn" data-view="cocktails">
-        Cocktails <span class="nav-count">${COCKTAILS.length}</span>
-      </button>
-      <button type="button" id="tab-food" class="nav-btn" data-view="food">
-        Food &amp; Bites <span class="nav-count">${FOOD_ITEMS.length}</span>
+      <button type="button" id="tab-cellar" class="nav-btn" data-view="cellar">
+        Wine &amp; Spirits <span class="nav-count">${CLASSICS_AND_WINE.length}</span>
       </button>
     `);
-  } else {
+  }
+
+  if (SITE_CONFIG.features.foodSection) {
     buttons.push(`
-      <button type="button" id="tab-cocktails" class="nav-btn is-active" data-view="cocktails">
-        Cocktails <span class="nav-count">${COCKTAILS.length}</span>
+      <button type="button" id="tab-food" class="nav-btn" data-view="food">
+        Food &amp; Bites <span class="nav-count">${FOOD_ITEMS.length}</span>
       </button>
     `);
   }
@@ -94,7 +99,7 @@ function buildPairingsMarkup(pairingIds) {
 }
 
 function renderCocktails() {
-  document.getElementById('cocktails-meta').textContent = `${COCKTAILS.length} House Pours`;
+  document.getElementById('cocktails-meta').textContent = `${COCKTAILS.length} Light & Refreshing`;
   const container = document.getElementById('cocktails-list');
 
   container.innerHTML = COCKTAILS.map((drink) => {
@@ -122,6 +127,32 @@ function renderCocktails() {
       </article>
     `;
   }).join('');
+}
+
+function renderClassicsAndWine() {
+  const section = document.getElementById('cellar-section');
+  if (!CLASSICS_AND_WINE.length) {
+    section.classList.add('is-hidden');
+    return;
+  }
+
+  document.getElementById('cellar-meta').textContent = `${CLASSICS_AND_WINE.length} By the Glass`;
+  const container = document.getElementById('cellar-list');
+
+  container.innerHTML = CLASSICS_AND_WINE.map((item) => `
+    <article class="menu-card menu-card--editorial menu-card--pour" id="item-${escapeHtml(item.id)}">
+      <div class="card-body">
+        <div class="card-head">
+          <div class="card-title-row">
+            <h3 class="card-title">${escapeHtml(item.name)}</h3>
+            ${item.badgeText ? `<span class="editorial-tag">${escapeHtml(item.badgeText)}</span>` : ''}
+          </div>
+          <span class="card-subtitle">${escapeHtml(item.category)}</span>
+        </div>
+        <p class="card-taste">${escapeHtml(item.taste)}</p>
+      </div>
+    </article>
+  `).join('');
 }
 
 function renderFood() {
@@ -164,11 +195,15 @@ function renderFood() {
 function setActiveView(view) {
   activeView = view;
   const cocktailsSection = document.getElementById('cocktails-section');
+  const cellarSection = document.getElementById('cellar-section');
   const foodSection = document.getElementById('food-section');
 
-  cocktailsSection.classList.toggle('is-hidden', view === 'food');
+  cocktailsSection.classList.toggle('is-hidden', view !== 'all' && view !== 'cocktails');
+  if (CLASSICS_AND_WINE.length) {
+    cellarSection.classList.toggle('is-hidden', view !== 'all' && view !== 'cellar');
+  }
   if (SITE_CONFIG.features.foodSection) {
-    foodSection.classList.toggle('is-hidden', view === 'cocktails');
+    foodSection.classList.toggle('is-hidden', view !== 'all' && view !== 'food');
   }
 
   document.querySelectorAll('[data-view]').forEach((btn) => {
@@ -177,20 +212,13 @@ function setActiveView(view) {
 }
 
 function jumpToMenuItem(itemId) {
-  // Make sure the target section is visible before scrolling
-  const isFoodTarget = FOOD_ITEMS.some((f) => f.id === itemId);
-  if (isFoodTarget && activeView === 'cocktails') {
-    setActiveView('all');
-  } else if (!isFoodTarget && activeView === 'food') {
-    setActiveView('all');
-  }
-
+  setActiveView('all');
   const card = document.getElementById(`item-${itemId}`);
   if (!card) return;
 
   card.scrollIntoView({ behavior: 'smooth', block: 'center' });
   card.classList.remove('is-highlighted');
-  void card.offsetWidth; // restart highlight transition cleanly
+  void card.offsetWidth;
   card.classList.add('is-highlighted');
   setTimeout(() => card.classList.remove('is-highlighted'), 2200);
 }
@@ -291,6 +319,7 @@ function init() {
   renderHero();
   renderNav();
   renderCocktails();
+  renderClassicsAndWine();
   renderFood();
   setupModalEvents();
 
